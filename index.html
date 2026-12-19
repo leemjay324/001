@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
+<html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>주민자치회 면접 예상 질문</title>
@@ -14,18 +13,65 @@ body{background:var(--bg);color:var(--text);line-height:1.75;word-break:keep-all
 header{background:#fff;padding:32px 0 20px}
 h1{font-size:1.5rem;line-height:1.35}
 header p{margin-top:6px;color:var(--gray);font-size:.9rem}
-nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.sticky{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-nav a{flex-shrink:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gray);text-decoration:none;font-size:.85rem}
-nav a:hover,nav a:focus-visible{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
-section{padding-top:32px;scroll-margin-top:56px}
+nav a{flex-shrink:0;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--c,var(--gray));text-decoration:none;font-size:.85rem}
+nav a:hover,nav a:focus-visible{border-color:var(--c,var(--blue));color:var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 10%,#fff)}
+section{padding-top:32px;scroll-margin-top:116px}
 h2{font-size:1.05rem;margin-bottom:12px}
-h2 span{margin-left:6px;color:var(--blue);font-size:.85rem}
+h2 span{margin-left:6px;color:var(--c,var(--blue));font-size:.85rem}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
 h3{display:flex;align-items:flex-start;gap:10px;padding:16px;font-size:1rem;line-height:1.55}
-h3 b{flex-shrink:0;min-width:2.3em;color:var(--blue)}
+h3 b{flex-shrink:0;min-width:2.3em;color:var(--c,var(--blue))}
 .answer{padding:14px 16px 18px;border-top:1px solid var(--line);color:#374151;font-size:.95rem}
 .answer p+p{margin-top:10px}
+.answer .ex{margin-top:10px;font-size:calc(1em - 1px)}
+.answer{position:relative;padding-bottom:50px!important}
+.answer .body{outline:none;border-radius:6px}
+.answer .body *:not(.ex){line-height:inherit!important;font:inherit!important;background:none!important;color:inherit!important;letter-spacing:inherit!important}
+.answer .body div:not(.ex){margin-top:10px}
+.answer .body>div:first-child:not(.ex){margin-top:0}
+.answer .body[contenteditable=true]{background:#fffbeb;box-shadow:0 0 0 2px var(--c,var(--blue));padding:6px 8px;margin:-6px -8px}
+.edit,.reset{position:absolute;bottom:10px;border:1px solid var(--line);background:#fff;color:var(--c,var(--gray));cursor:pointer;font-family:inherit}
+.edit{right:12px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.edit svg{width:17px;height:17px}
+.edit:hover{background:var(--bg)}
+.reset{right:54px;height:34px;padding:0 12px;border-radius:999px;font-size:.8rem;color:var(--gray);display:none}
+.reset::before{content:attr(data-label)}
+.answer.editing .reset{display:block}
+.reorder-btn{margin-left:8px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--gray);font-size:.8rem;font-weight:500;font-family:inherit;line-height:1.4;vertical-align:middle;cursor:pointer}
+.reorder-btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+h3 span{min-width:0}
+.mv{display:none;margin-left:auto;gap:6px;flex-shrink:0}
+body.reorder-mode .mv{display:flex}
+.mv button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--c,var(--gray));cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mv svg{width:16px;height:16px}
+body.reorder-mode .answer,body.reorder-mode #notes,body.reorder-mode #intro{display:none}
+.card[data-added] .reset{right:96px}
+.del{position:absolute;bottom:10px;right:54px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#dc2626;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.del svg{width:16px;height:16px}
+.totop{opacity:1;visibility:visible;font-size:.72rem;font-weight:700;letter-spacing:.02em;font-family:inherit}
+.fab{position:fixed;right:16px;z-index:20;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.fab.add{bottom:calc(70px + env(safe-area-inset-bottom,0px));background:var(--blue);border-color:var(--blue);color:#fff;font-size:1.7rem;line-height:1;padding-bottom:3px}
+.fab.dl{bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal-title{font-weight:700;font-size:1.05rem}
+.modal label{display:block;margin-top:12px;font-size:.85rem;color:var(--gray)}
+.modal select,.modal input,.modal textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;color:var(--text);background:#fff}
+.modal textarea{resize:vertical;line-height:1.6}
+.modal-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.modal-btns button{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.95rem;font-family:inherit;cursor:pointer}
+.modal-btns .primary{background:var(--blue);border-color:var(--blue);color:#fff}
+[hidden]{display:none!important}
+.search{padding:10px 0 0}
+.search .wrap{position:relative}
+.search input{width:100%;padding:10px 96px 10px 16px;border:1px solid var(--line);border-radius:999px;font-size:1rem;background:var(--bg);color:var(--text);outline:none;font-family:inherit}
+.search input:focus{border-color:var(--blue);background:#fff}
+.search-info{position:absolute;right:44px;top:50%;transform:translateY(-50%);margin-top:5px;font-size:.8rem;color:var(--gray);pointer-events:none}
+.empty{display:none;padding:48px 0;text-align:center;color:var(--gray)}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--text);font-size:1.2rem;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible}
 .notes ul{margin-left:1.1em}.notes li+li{margin-top:4px}.notes h4{margin:16px 0 6px;font-size:.95rem;color:var(--blue)}
 footer{padding:32px 0 48px;text-align:center}
 footer a{color:var(--gray);font-size:.85rem;text-decoration:none}
@@ -36,316 +82,517 @@ footer a{color:var(--gray);font-size:.85rem;text-decoration:none}
  .answer{padding:18px 22px 22px 54px;font-size:1rem}
 }
 </style>
-</head>
-<body id="top">
+<meta name="saved-at" content="1797704173210"></head>
+<body id="top" class="">
 <header>
   <div class="wrap">
-    <h1>주민자치회 사무국<br>면접 예상 질문 33</h1>
+    <h1>주민자치회 사무국<br>면접 예상 질문 <span id="total">30</span> <button type="button" class="reorder-btn" id="reorder">순서 변경</button></h1>
     <p>질문과 모범 답변 모음</p>
   </div>
 </header>
-<nav><div class="wrap"><a href="#notes">기본 개념</a><a href="#intro">자기소개</a><a href="#s0">기본 질문</a><a href="#s1">직무·지원 동기</a><a href="#s2">상황·소통</a><a href="#s3">실무·태도</a><a href="#s4">적응·발전</a></div></nav>
+<div class="sticky"><div class="search"><div class="wrap">
+  <input id="q" type="search" placeholder="질문·답변 검색" aria-label="질문·답변 검색" autocomplete="off" enterkeyhint="search">
+  <div class="search-info" id="info" aria-live="polite"></div>
+</div></div>
+<nav><div class="wrap"><a href="#notes">기본 개념</a><a href="#intro">자기소개</a><a href="#s0" style="--c:#2563eb">주민자치회(7)</a><a href="#s1" style="--c:#16a34a">마을공동체(1)</a><a href="#s2" style="--c:#ea580c">업무이해도(11)</a><a href="#s4" style="--c:#dc2626">직종변경(2)</a><a href="#s3" style="--c:#7c3aed">소통/태도(9)</a></div></nav></div>
 <main class="wrap">
 
 <section id="notes" class="notes">
   <h2>기본 개념</h2>
   <article class="card">
-    <div class="answer" style="border-top:0">
-      <ul><li>주민자치 = 주민이 /지역의 일을 /스스로 결정하고 /참여하는 활동</li><li>주민자치회 = 주민자치를 /실현하기 위한 /주민으로 구성된 자치 기구</li><li>직원 업무: 각종 회의 준비, 공문작성, 회계 업무, 문의응대, 행정복지센터와의 공문 수발 등</li></ul>
-      <h4>운영 실무</h4>
-      <ul><li>각종 회의 및 행사 운영 지원</li><li>회의 자료 및 각종 문서 작성 관리</li><li>주민자치회 사업 및 프로그램 운영 지원</li><li>예산·회계 관련 업무</li><li>주민자치회 시설 및 물품 관리</li><li>그 밖에 운영에 필요한 업무</li></ul>
-    </div>
+    <div class="answer" style="border-top:0"><ul><li>주민자치 = 주민이 /지역의 일을 /스스로 결정하고 /참여하는 활동</li><li>주민자치회 = 주민자치를 /실현하기 위한 /주민으로 구성된 자치 기구</li><li>직원 업무: 각종 회의 준비, 공문작성, 회계 업무, 문의응대, 행정복지센터와의 공문 수발 등</li></ul><h4>운영 실무</h4><ul><li>각종 회의 및 행사 운영 지원</li><li>회의 자료 및 각종 문서 작성 관리</li><li>주민자치회 사업 및 프로그램 운영 지원</li><li>예산·회계 관련 업무</li><li>주민자치회 시설 및 물품 관리</li><li>그 밖에 운영에 필요한 업무</li></ul></div>
   </article>
 </section>
 
 <section id="intro">
   <h2>자기소개</h2>
   <article class="card">
-    <div class="answer" style="border-top:0">
-      <p>안녕하세요.<br>원활한 소통과 꼼꼼함이 강점인<br>지원자 000입니다.</p>
-      <p>홍보대행사에 근무할 적에<br>시청 상주인력으로<br>여러 관계자 분들과 협력해서<br>콘텐츠를 제작한 경험이 있습니다.</p>
-      <p>디자인 주된 업무였지만<br>일정관리나 내용상 표현의 오류가 없는지<br>꼼꼼히 살피는 것도 저의<br>업무 중 하나였는데요.</p>
-      <p>사무국 역시<br>주민분들과의 원활한 소통과<br>빈틈없는 행정 처리가<br>핵심이라 생각합니다.</p>
-      <p>업무의 목적과<br>진행 과정을 이해하며<br>필요한 부분을 먼저 살피는<br>사무국 직원이 되겠습니다.</p>
-    </div>
+    <div class="answer" style="border-top:0"><p>안녕하세요.<br>먼저 다가가는 친화력과 꼼꼼함이 강점인<br>지원자 000입니다.</p><p>사무국 직원은<br>주민분들과의 원활한 소통과<br>빈틈없는 행정 처리가<br>핵심이라 생각합니다.</p><p>업무의 목적과<br>진행 과정을 이해하며<br>필요한 부분을 먼저 살피는<br>사무국 직원이 되겠습니다.</p></div>
   </article>
 </section>
 
-<section id="s0">
-  <h2>기본 예상 질문<span>7</span></h2>
-  <article class="card">
+<section id="s0" style="--c:#2563eb">
+  <h2>주민자치회 관심<span>7</span></h2>
+  
+  
+  
+  
+  
+  
+  
+<article class="card">
     <h3><b>Q1</b><span>주민자치란 무엇이라고 생각하십니까?</span></h3>
-    <div class="answer">
-      <p>주민자치는<br>주민이 지역사회의 주체가 되어서<br>지역발전을 위해 힘쓰는<br>전 과정이라고 생각합니다.</p>
-      <p>공공의 문제를 스스로 발굴하고<br>논의를 거쳐 해결방안을 찾고<br>또 실행에 옮기기 까지<br>주민이 직접 참여 한다는 점에서<br>굉장히 의미가 있다고 생각합니다.</p>
-    </div>
-  </article>
-  <article class="card">
+    <div class="answer"><p>주민자치는<br>주민이 지역사회의 주체가 되어서<br>지역발전을 위해 힘쓰는<br>전 과정이라고 생각합니다.</p><p>공공의 문제를 스스로 발굴하고<br>논의를 거쳐 해결방안을 찾고<br>또 실행에 옮기기 까지<br>주민이 직접 참여 한다는 점에서<br>의미가 있다고 생각합니다.</p></div>
+  </article><article class="card">
     <h3><b>Q2</b><span>주민자치회가 필요한 이유는 무엇이라고 생각하십니까?</span></h3>
-    <div class="answer">
-      <p>지역마다<br>환경과 주민들의 요구가 다를 수 있고</p>
-      <p>행정기관이<br>세부적인 문제를 파악하는데<br>한계가 있다고 생각합니다.</p>
-      <p>지역을 잘 아는 주민들이<br>직접 참여함으로써</p>
-      <p>지역 특성에 맞는 사업을<br>추진할 수 있기 때문에<br>주민자치회가 필요합니다.</p>
-    </div>
-  </article>
-  <article class="card">
+    <div class="answer"><p>지역마다<br>환경과 주민들의 요구가 다를 수 있고</p><p>행정기관이<br>세부적인 문제를 파악하는데<br>한계가 있다고 생각합니다.</p><p>지역을 잘 아는 주민들이<br>직접 참여함으로써</p><p>지역 특성에 맞는 사업을<br>추진할 수 있기 때문에<br>주민자치회가 필요합니다.</p></div>
+  </article><article class="card">
     <h3><b>Q3</b><span>주민자치회와 행정복지센터의 관계는 무엇이라고 생각하십니까?</span></h3>
-    <div class="answer">
-      <p>주민자치회와 행정복지센터는<br>지역 발전을 위해<br>서로 협력하는 관계라고 생각합니다.</p>
-      <p>주민자치회가<br>주민들의 의견을 모아<br>지역에 필요한 사업을 발굴하고 추진한다면,</p>
-      <p>행정복지센터는<br>정책에 대한<br>행정서비스를 제공하는 기관이라고<br>이해하고 있습니다.</p>
-      <p>서로의 역할은 다르지만,<br>주민 편의 증진이라는<br>공통된 목적을 가지고 있기 때문에<br>원활한 소통과 협력이 중요하다고 생각합니다.</p>
-    </div>
-  </article>
-  <article class="card">
+    <div class="answer"><p>서로 협력하는 관계라고 생각합니다.</p><p>주민자치회가<br>주민들의 의견을 모아<br>지역에 필요한 사업을 발굴하고 추진한다면,</p><p>행정복지센터는<br>정책에 대한 행정서비스를 제공하는 기관이라고<br>이해하고 있습니다.</p><p>서로의 역할은 다르지만,<br>주민 편의 증진이라는<br>공통된 목적을 가지고 있기 때문에<br>원활한 소통과 협력이 중요하다고 생각합니다.</p></div>
+  </article><article class="card">
     <h3><b>Q4</b><span>주민자치회에서 가장 중요하다고 생각하는 것은 무엇입니까?</span></h3>
-    <div class="answer">
-      <p>주민들의 실질적인 참여와 소통이<br>가장 중요하지 않나 싶습니다.</p>
-      <p>아무리 훌륭한 마을 사업이더라도<br>주민들의 공감을 얻지 못하면<br>지속되기 힘들 것입니다.</p>
-      <p>그래서 다양한 세대와 계층의 주민들이<br>마을 일에 자연스럽게 참여할 수 있도록<br>소통의 가교 역할을 하는 것이<br>중요하다고 생각합니다.</p>
-    </div>
-  </article>
-  <article class="card">
+    <div class="answer"><p>주민들의 실질적인 참여와 소통이<br>가장 중요하지 않나 싶습니다.</p><p>아무리 훌륭한 마을 사업이더라도<br>주민들의 공감을 얻지 못하면<br>지속되기 힘들 것입니다.</p><p>그래서 다양한 세대와 계층의 주민들이<br>마을 일에 자연스럽게 참여할 수 있도록<br>소통의 가교 역할을 하는 것이<br>중요하다고 생각합니다.</p></div>
+  </article><article class="card">
     <h3><b>Q5</b><span>주민자치에 관심을 갖게 된 이유는 무엇입니까?</span></h3>
-    <div class="answer">
-      <p>홍보대행사에서 근무할 당시<br>시청 상주인력으로<br>콘텐츠를 제작하는 업무를 했었습니다.</p>
-      <p>시정소식 중에<br>우연히 주민자치 소식을 전하면서<br>자연스럽게 관심을 갖게 되었는데요.</p>
-      <p>기존에 해왔던<br>콘텐츠 제작 경험을 살리면서<br>주민자치가 실현되는 과정에<br>함께하고 싶어 지원했습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q6</b><span>주민자치회 사무국 직원에게 가장 필요한 역량은 무엇이라고 생각합니까?</span></h3>
-    <div class="answer">
-      <p>원활할 소통과<br>꼼꼼한 업무 처리 능력이<br>중요하다고 생각합니다.</p>
-      <p>사무국 직원은<br>위원님들과의 소통,<br>회의 준비, 문서 작성과 회계 등의 일을<br>하는 것으로 알고 있습니다.</p>
-      <p>다양한 연령의 주민들과도<br>원활하게 소통할 수 있어야 하고,<br>일정이나 서류, 예산 등의<br>실수하기 쉬운 부분도<br>꼼꼼하게 챙길 수 있어야 한다고 생각합니다.</p>
-      <p>예시:<br>요즘 효율성 때문에<br>업무상의 AI를 많이 활용하는데요.</p>
-      <p>저는 AI를 사용할 때,<br>무작성 ai의 검토를 신뢰하는 것이 아니라<br>다른 기업의 ai를 2곳 정도 더 사용해서<br>크로스체크를 하는 편입니다.</p>
-      <p>그리고 일부분은<br>제가 직접 검색해서<br>내용상의 오류가 없는지<br>재검토하는 등의<br>일적인 부분에서는<br>꼼꼼하게 체크를 하고 있습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q7</b><span>주민자치회 활동에 주민 참여가 저조하다면 어떻게 하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>우선 주민들이<br>왜 참여하지 않는지부터 살펴볼 것 같습니다.</p>
-      <p>주민자치회 활동 자체나<br>참여 방법을 모를 수도 있고,<br>내용이 실생활과 동떨어져 있다고<br>생각 하실 수 있을 것 같아서요.</p>
-      <p>주민들이 관심을 가질 만한 사업을<br>지역 커뮤니티나 SNS를 활용해서<br>알기 쉽게 홍보해<br>참여 기회를 알리겠습니다.</p>
-      <p>부담 없이 참여할 수 있는<br>작은 행사나 프로그램을 알리는 것도<br>좋은 방법이라고 생각합니다.</p>
-    </div>
-  </article>
-</section>
+    <div class="answer"><p>홍보대행사에서 근무할 당시<br>시청 상주인력으로<br>콘텐츠를 제작하는 업무를 했었습니다.</p><p>시정소식 중에<br>우연히 주민자치 소식을 전하면서<br>자연스럽게 관심을 갖게 되었는데요.</p><p>기존에 해왔던<br>콘텐츠 제작 경험을 살리면서<br>주민자치가 실현되는 과정에<br>함께하고 싶어 지원했습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q6</b><span>주민자치회 활동에 주민 참여가 저조하다면 어떻게 하시겠습니까?</span></h3>
+    <div class="answer"><p>우선 주민들이<br>왜 참여하지 않는지부터 살펴볼 것 같습니다.</p><p>주민자치회 활동 자체나<br>참여 방법을 모를 수도 있고,<br>실생활과 동떨어져 있다고<br>생각 하실 수 있을 것 같아서요.</p><p>주민들이 관심을 가질 만한 사업을<br>지역 커뮤니티나 SNS를 활용해서<br>알기 쉽게 홍보해<br>참여 기회를 알리겠습니다.</p><p>부담 없이 참여할 수 있는<br>작은 행사나 프로그램을 알리는 것도<br>좋은 방법이라고 생각합니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q7</b><span>주민자치회 사무국 직원으로서 정치적 중립은 어떻게 지켜야 한다고 생각합니까?</span></h3>
+    <div class="answer"><p>다양한 생각을 가진<br>주민들이 함께하는 곳이기 때문에</p><p>개인적인 정치적 성향을<br>업무에 반영해서는 안 된다고 생각합니다.</p><p>한쪽에 치우치지 않고<br>누구에게나 동일한 기준으로<br>업무를 처리해야 한다고 생각합니다.</p></div>
+  </article></section>
 
-<section id="s1">
-  <h2>직무 이해 및 지원 동기<span>6</span></h2>
-  <article class="card">
-    <h3><b>Q1</b><span>기존에 해왔던 일이 있는데 왜 업종을 바꾸려고 하는지?</span></h3>
-    <div class="answer">
-      <p>저는 기존에 해왔던 업무가<br>이번에 지원한 사무국 직원의 업무와 완전히<br>다른 일이라고 생각하지 않습니다.</p>
-      <p>기존 근무지에서<br>(회의록이나 주간 보고서 작성등의)<br>문서작업을 했었고</p>
-      <p>이전에는 시민들이 시정소식을 이해하기 쉽게<br>기획하고 디자인하는 업무를 했었다면</p>
-      <p>주민자치회에서는<br>훌륭한 마을 사업들을<br>주민들에게 알리는데<br>제 경험들이 유용하게 쓰일 거라고<br>생각이 됩니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q2</b><span>이전 홍보 업무 경험이 주민자치회 사무국 업무에 어떤 도움이 될 수 있다고 생각합니까?</span></h3>
-    <div class="answer">
-      <p>이전 근무지에서는</p>
-      <p>시민들이 시정소식을 이해하기 쉽도록<br>콘텐츠를 기획/제작하는 업무를 했었습니다.</p>
-      <p>사업이나 행사 내용을<br>주민들에게 알기 쉽게 전달하거나,<br>홍보물을 제작하는 데<br>실질적으로 도움이 될 것 같습니다.</p>
-    </div>
-  </article>
-  <article class="card">
+<section id="s1" style="--c:#16a34a">
+  <h2>마을공동체 활성화<span>1</span></h2>
+  
+<article class="card">
+    <h3><b>Q1</b><span>우리 지역(동)에 대해 얼마나 알고 있으며, 지원하게 된 동기는 무엇입니까?</span></h3>
+    <div class="answer"><p>00사업과 마을 축제에 관심이 많았습니다<br>특히 고령층과 청년층이 함께 어울릴 수 있는<br>지역 커뮤니티 활성화에 기여하고 싶어 지원했습니다.</p></div>
+  </article></section>
+
+<section id="s2" style="--c:#ea580c">
+  <h2>업무 이해도<span>11</span></h2>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<article class="card">
+    <h3><b>Q1</b><span>주민자치회 사무국 직원에게 가장 필요한 역량은 무엇이라고 생각합니까?</span></h3>
+    <div class="answer"><p>원활할 소통과<br>꼼꼼한 업무 처리 능력이<br>중요하다고 생각합니다.</p><p>사무국 직원은<br>위원님들과의 소통,<br>회의 준비, 문서 작성과 회계 등의 일을<br>하는 것으로 알고 있습니다.</p><p>다양한 연령의 주민들과도<br>잘 소통할 수 있어야 하고,<br>일정이나 서류, 예산 등의<br>실수하기 쉬운 부분도<br>꼼꼼하게 챙길 수 있어야 한다고 생각합니다.</p><div class="ex"><p>ㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡㅡ<br>요즘 효율성 때문에<br>업무상의 AI를 많이 활용하는데요.</p><p>저는 AI를 사용할 때,<br>무작성 ai의 검토를 신뢰하는 것이 아니라<br>다른 기업의 ai를 2곳 정도 더 사용해서<br>크로스체크를 하는 편입니다.</p><p>그리고 일부분은<br>제가 직접 검색해서<br>내용상의 오류가 없는지<br>재검토하는 등의<br>일적인 부분에서는<br>꼼꼼하게 체크를 하고 있습니다.</p></div></div>
+  </article><article class="card">
+    <h3><b>Q2</b><span>주민자치사무국 직원의 가장 중요한 역할은 무엇이라고 생각합니까?</span></h3>
+    <div class="answer"><p>주민들의 의견이<br>지역에 꼭 필요한<br>사업 추진으로 이어질 수 있도록</p><p>위원님들을 잘 보좌하고<br>필요한 사무업무를<br>꼼꼼히 처리하는 것이<br>중요하다고 생각합니다.</p></div>
+  </article><article class="card">
     <h3><b>Q3</b><span>주민자치회 사무국에서 어떤 업무를 하는지 알고 계십니까?</span></h3>
-    <div class="answer">
-      <p>운영을 위한<br>행정 업무 전반을<br>하는 것으로 알고 있습니다.</p>
-      <p>위원님들과의 소통<br>회의준비, 문서 작성, 회계<br>행정기관과의 업무 협력,<br>등이 있는데요.</p>
-      <p>기본적인 업무 흐름을 빠르게 익히고<br>정확하게 처리할 수 있도록 노력하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
+    <div class="answer"><p>운영을 위한<br>행정 업무 전반을<br>하는 것으로 알고 있습니다.</p><p>위원님들과의 소통<br>회의준비, 문서 작성, 회계<br>행정기관과의 업무 협력,<br>등이 있는데요.</p><p>기본적인 업무 흐름을 빠르게 익히고<br>정확하게 처리할 수 있도록 노력하겠습니다.</p></div>
+  </article><article class="card">
     <h3><b>Q4</b><span>본인의 장점은 무엇입니까?</span></h3>
-    <div class="answer">
-      <p>저의 장점은<br>꼼꼼한 성격과 책임감이 강하다는 점입니다.</p>
-      <p>홍보 업무를 할 때,<br>일정에 맞춰 콘텐츠를 제작하고,<br>내용이나 표현에 오류가 없는지<br>확인하는 과정을 중요하게 생각했습니다.</p>
-      <p>이런 습관은<br>문서작성이나, 회의 준비,<br>일정 관리처럼<br>정확성이 필요한 업무에서도<br>도움이 될 것이라고 생각합니다.</p>
-    </div>
-  </article>
-  <article class="card">
+    <div class="answer"><p>저의 장점은<br>꼼꼼한 성격과 책임감이 강하다는 점입니다.</p><p>홍보 업무를 할 때,<br>일정에 맞춰 콘텐츠를 제작하고,<br>내용이나 표현에 오류가 없는지<br>확인하는 과정을 중요하게 생각했습니다.</p><p>이런 습관은<br>정확성이 필요한 업무인&nbsp;<br>문서작성이나 회의준비, 일정관리에&nbsp;<br>도움이 될 것이라고 생각합니다.</p></div>
+  </article><article class="card">
     <h3><b>Q5</b><span>본인의 단점은 무엇입니까?</span></h3>
-    <div class="answer">
-      <p>꼼꼼한 성격이 장점이자 저의 단점인데요.<br>업무를 할 때에<br>하나하나 제대로 알고 하자는 경향이 있어서<br>시간이 필요한 경우가 있습니다.</p>
-      <p>그런데 이러한 점은 제가 부단히 노력해서<br>극복하는 편입니다.</p>
-      <p>이전 직장에서<br>클로드라는 AI를 처음 접하는 거였는데<br>처음임에도 불구하고<br>4일 걸리는 프로세스를 하루로 단축시키는 등의<br>업무적 효율을 보인 적 있습니다.</p>
-      <p>제가 해야하는 일이고 관심있는 분야면<br>시간가는 줄 모르고 열중해서 하기 때문에</p>
-      <p>처음 접하는 업무라도<br>저의 개인시간을 적극 활용하여</p>
-      <p>빠른 기간내 습득해<br>업무에 지장이 업도록 하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q6</b><span>우리 지역(동)에 대해 얼마나 알고 있으며, 지원하게 된 동기는 무엇입니까?</span></h3>
-    <div class="answer">
-      <p>00사업과 마을 축제에 관심이 많았습니다<br>특히 고령층과 청년층이 함께 어울릴 수 있는<br>지역 커뮤니티 활성화에 기여하고 싶어 지원했습니다.</p>
-    </div>
-  </article>
-</section>
+    <div class="answer"><p>꼼꼼한 성격이 장점이자 저의 단점인데요.<br>업무를 할 때에<br>하나하나 제대로 알고 하자는 경향이 있어서<br>시간이 필요한 경우가 있습니다.</p><p>그런데 이러한 점은 제가 부단히 노력해서<br>극복하는 편입니다.</p><p>제가 해야하는 일이고 관심있는 분야면<br>시간가는 줄 모르고 열중해서 하기 때문에</p><p>처음 접하는 업무라도<br>저의 개인시간을 적극 활용하여</p><p>빠른 기간내 습득해<br>업무에 지장이 업도록 하겠습니다.</p><p>ㅡㅡㅡㅡㅡㅡㅡㅡㅡ</p><p>이전 직장에서<br>클로드라는 AI를 처음 접하는 거였는데<br>처음임에도 불구하고<br>4일 걸리는 프로세스를 하루로 단축시키는 등의<br>업무적 효율을 보인 적 있습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q6</b><span>문서 작성이나 엑셀, 한글 등 사무 프로그램 활용은 어느 정도 가능합니까?</span></h3>
+    <div class="answer"><p>이전 직장에서<br>회의록과 주간보고서 작서 등<br>문서 작업은 해왔기 때문에<br>기본적인 사무 프로그램은<br>익숙한 편입니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q7</b><span>업무가 많고 여러 가지 일을 동시에 처리해야 한다면 어떻게 하시겠습니까?</span></h3>
+    <div class="answer"><p>마감 기한과 중요도에 따라<br>우선순위를 정하겠습니다.</p><p>일정이나 진행 상황을 놓치지 않도록<br>기록하고 확인하는 습관을 갖겠습니다.</p><p>혼자 처리하기 어려운 상황이라면<br>미리 공유하고 조율해서<br>업무에 차질이 생기지 않도록 할 것 같습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q8</b><span>업무 중 실수를 했다면 어떻게 대처하시겠습니까?</span></h3>
+    <div class="answer"><p>숨기거나 혼자 해결하지 않고<br>상황을 정확하게 파악해</p><p>어떤 부분에서 문제가 생겼는지,<br>해결방안을 알고 있다면 함께<br>상급자에게 보고드릴 것 같습니다.</p><p>그리고<br>같은 실수가 반복되지 않도록<br>업무 처리 방식을 개선하겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q9</b><span>주민자치회 업무 중 개인정보를 다루게 된다면 어떻게 관리하시겠습니까?</span></h3>
+    <div class="answer"><p>개인정보는 신중하게 다뤄야 한다고 생각합니다.<br>업무상 필요한 범위에서만 개인정보를 습득하고<br>관련 규정에 따라 안전하게 관리하겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q10</b><span>입사하게 된다면 가장 먼저 무엇을 하시겠습니까?</span></h3>
+    <div class="answer"><p>전임자가 작성했던 문서 등을 확인하여<br>업무 프로세스를 파악해<br>실무에 필요한 부분(사항)들을 먼저 익히겠습니다.</p><p>그리고 앞으로의&nbsp;<br>주요 일정 등을 확인할 것 같습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q11</b><span>보조금 정산 및 회계 처리 경험이 있습니까? 회계 업무에서 가장 중요한 것은 무엇입니까?</span></h3>
+    <div class="answer"><p>회계 업무 경험은 없지만<br>회계에서 중요한 것이<br>투명성과 규정 준수(정확성)이라고 생각합니다.</p><p>사업 계획서에 명시된<br>'예산항목'대로 집행하면서<br>'영수증'과 '견적서'등 '증빙 서류'를<br>사전에 꼼꼼히 챙겨</p><p>'정산' 과정에서 문제가 발생하지<br>않도록 철저히 관리하겠습니다.</p></div>
+  </article></section>
 
-<section id="s2">
-  <h2>상황 대처 및 주민 소통<span>7</span></h2>
-  <article class="card">
-    <h3><b>Q1</b><span>주민이 무리한 요구를 하거나 규정에 맞지 않는 요청을 한다면 어떻게 하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>무조건 안 된다고 답하기보다는<br>가능한 대안이 있는지도 함께 살펴보고,<br>필요한 경우 담당자와 상의해 안내하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q2</b><span>여러 주민이 동시에 업무를 요청한다면 어떻게 처리하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>요청의 내용과 시급성을 파악하겠습니다.<br>기한이 정해져 있거나<br>사무국 운영에 직접적인 영향을 주는<br>업무를 우선 처리하고,</p>
-      <p>나머지 업무도 일정에 맞춰<br>순서대로 진행하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q3</b><span>주민자치위원들과 나이 차이가 많이 나거나 소통이 어렵다면 어떻게 하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>주민자치위원분들은<br>지역에서 오랫동안 생활하면서<br>다양한 경험과 의견을<br>가지고 계신 분들이기 때문에,</p>
-      <p>먼저 이야기를 잘 듣고<br>배우려는 자세로 다가가겠습니다.<br>편하게 소통할 수 있는<br>관계를 만들어 가고 싶습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q4</b><span>주민자치위원님들 사이에서 의견 충돌이나 갈등이 발생하면 어떻게 대처하겠습니까?</span></h3>
-    <div class="answer">
-      <p>우선 섣불리<br>어느 한쪽 편을 들지 않고<br>양측의 의견을 충분히 경청하겠습니다.</p>
-      <p>그 다음 위원님들이<br>합리적인 판단을 하실 수 있도록</p>
-      <p>객관적인 자료를 제공하면서<br>중립적인 태도로 중재하겠습니다</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q5</b><span>컴퓨터 활용이 서툴거나 행정 절차를 낯설어하시는 어르신 위원님들과는 어떻게 소통하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>글씨를 크게 키우거나<br>핵심 내용을 요약한 안내문으로<br>제작해 드리는 등의</p>
-      <p>모든 위원님이 소외감 없이<br>의사결정에 참여하실 수 있도록 돕겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q6</b><span>민원인이나 주민이 무리한 요구를 하거나 언성을 높일 때 어떻게 응대하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>우선 민원인 분의<br>불편한 마음을 공감하며<br>차분하게 이야기를 끝까지 듣겠습니다.</p>
-      <p>그런 다음에<br>요구사항을 정확히 확인한 뒤에<br>사무국 권한 내에서 해결할 수 있는 부분과<br>관련기관에 연결해야 할 부분을<br>명확히 구분해 안내하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q7</b><span>행정복지센터 담당 주무관과 주민자치회 임원진의 의견이 다를 때 어떻게 조율하겠습니까?</span></h3>
-    <div class="answer">
-      <p>양측의 의견을 충분히 들은 뒤에<br>규정이나 원칙에 맞는<br>범위인지 먼저 확인하겠습니다.</p>
-      <p>그러고나서<br>양쪽이 모두 납득할 수 있는<br>중간 지점을 찾을 수 있도록<br>차분하게 조율하겠습니다.</p>
-    </div>
-  </article>
-</section>
+<section id="s4" style="--c:#dc2626">
+  <h2>직종변경<span>2</span></h2>
+  
+  
+<article class="card">
+    <h3><b>Q1</b><span>기존에 해왔던 일이 있는데 왜 업종을 바꾸려고 하는지?</span></h3>
+    <div class="answer"><p>저는 기존에 해왔던 업무가<br>이번에 지원한 사무국 직원의 업무와 완전히<br>다른 일이라고 생각하지 않습니다.</p><p>기존 근무지에서<br>(회의록이나 주간 보고서 작성등의)<br>문서작업을 했었고</p><p>이전에는 시민들이 시정소식을 이해하기 쉽게<br>기획하고 디자인하는 업무를 했었다면</p><p>주민자치회에서는<br>훌륭한 마을 사업들을<br>주민들에게 알리는데<br>제 경험들이 유용하게 쓰일 거라고<br>생각이 됩니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q2</b><span>이전 홍보 업무 경험이 주민자치회 사무국 업무에 어떤 도움이 될 수 있다고 생각합니까?</span></h3>
+    <div class="answer"><p>이전 근무지에서는</p><p>시민들이 시정소식을 이해하기 쉽도록<br>콘텐츠를 기획/제작하는 업무를 했었다면</p><p>앞으로는 사업이나 행사 내용을<br>주민들에게 알기 쉽게 전달하거나,<br>홍보물을 제작하는 데<br>실질적으로 도움이 될 것 같습니다.</p></div>
+  </article></section>
 
-<section id="s3">
-  <h2>실무 능력 및 업무 태도<span>6</span></h2>
+<section id="s3" style="--c:#7c3aed">
+  <h2>소통/태도<span>9</span></h2>
+  
+  
+  
+  
+  
+  
+  
+  
+  
   <article class="card">
-    <h3><b>Q1</b><span>문서 작성이나 엑셀, 한글 등 사무 프로그램 활용은 어느 정도 가능합니까?</span></h3>
-    <div class="answer">
-      <p>이전 직장에서<br>회의록과 주간보고서 작서 등<br>문서 작업은 해왔기 때문에<br>기본적인 사무 프로그램은<br>익숙한 편입니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q2</b><span>회의 준비와 회의록 작성 업무를 맡게 된다면 어떻게 하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>일정과 장소를 확인하고,<br>필요한 자료와<br>참석자 안내 등을 미리 준비하겠습니다.</p>
-      <p>주요 논의 내용과<br>결정 사항, 향후 진행해야 할 업무를<br>중심으로 기록하겠습니다.</p>
-      <p>누락된 내용이 없는지 확인하고,<br>결정된 사항들이 실제로 진행될 수 있도록<br>후속 일정이나 업무도 꼼꼼하게 챙기겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q3</b><span>업무가 많고 여러 가지 일을 동시에 처리해야 한다면 어떻게 하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>마감 기한과 중요도에 따라<br>우선순위를 정하겠습니다.</p>
-      <p>일정이나 진행 상황을 놓치지 않도록<br>기록하고 확인하는 습관을 갖겠습니다.</p>
-      <p>혼자 처리하기 어려운 상황이라면<br>미리 공유하고 조율해서<br>업무에 차질이 생기지 않도록 할 것 같습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q4</b><span>업무 중 실수를 했다면 어떻게 대처하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>숨기거나 혼자 해결하지 않고<br>상황을 정확하게 파악해</p>
-      <p>어떤 부분에서 문제가 생겼는지,<br>해결방안을 알고 있다면 함께<br>상급자에게 보고드릴 것 같습니다.</p>
-      <p>그리고<br>같은 실수가 반복되지 않도록<br>업무 처리 방식을 개선하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q5</b><span>주민자치회 업무 중 개인정보를 다루게 된다면 어떻게 관리하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>개인정보는 신중하게 다뤄야 한다고 생각합니다.<br>업무상 필요한 범위에서만 개인정보를 습득하고<br>관련 규정에 따라 안전하게 관리하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q6</b><span>보조금 정산 및 회계 처리 경험이 있습니까? 회계 업무에서 가장 중요한 것은 무엇입니까?</span></h3>
-    <div class="answer">
-      <p>회계 업무 경험은 없지만<br>회계에서 중요한 것이<br>투명성과 규정 준수(정확성)이라고 생각합니다.</p>
-      <p>사업 계획서에 명시된<br>'예산항목'대로 집행하면서<br>'영수증'과 '견적서'등 '증빙 서류'를<br>사전에 꼼꼼히 챙겨</p>
-      <p>'정산' 과정에서 문제가 발생하지<br>않도록 철저히 관리하겠습니다.</p>
-    </div>
-  </article>
-</section>
+    <h3><b>Q1</b><span>민원인이나 주민이 무리한 요구를 하거나 언성을 높일 때 어떻게 응대하시겠습니까?</span></h3>
+    <div class="answer"><p>우선 민원인 분의<br>불편한 마음을 공감하며<br>차분하게 이야기를 끝까지 듣겠습니다.</p><p>그런 다음에<br>요구사항을 정확히 확인한 뒤에<br>사무국 권한 내에서 해결할 수 있는 부분과<br>관련기관에 연결해야 할 부분을<br>명확히 구분해 안내하겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q2</b><span>주민이 무리한 요구를 하거나 규정에 맞지 않는 요청을 한다면 어떻게 하시겠습니까?</span></h3>
+    <div class="answer"><p>무조건 안 된다고 답하기보다는<br>제가 규정을 잘못 알고 있는 경우일 수도 있으니까<br>재차 확인해 본 뒤, 안내해 드리겠습니다.</p><p>혹시나 담당자님이 계신다면<br>담당자님께 여쭤본 뒤에<br>최대한 친절하고 공손한 태도로<br>안내해 드리겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q3</b><span>여러 주민이 동시에 업무를 요청한다면 어떻게 처리하시겠습니까?</span></h3>
+    <div class="answer"><p>내용과 시급성을 파악해서<br>사무국 운영에&nbsp;<br>직접적인 영향을 주거나 <br>기한이 임박한 것부터<br>처리하겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q4</b><span>주민자치위원들과 나이 차이가 많이 나거나 소통이 어렵다면 어떻게 하시겠습니까?</span></h3>
+    <div class="answer"><p>주민자치위원분들은<br>지역에서&nbsp;<br>다양한 경험과 의견을<br>가지고 계신 분들이기 때문에</p><p>먼저 이야기를 잘 듣고<br>배우려는 자세로 다가가겠습니다.<br><br>편하게 소통할 수 있는<br>관계를 만들어 가고 싶습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q5</b><span>주민자치위원님들 사이에서 의견 충돌이나 갈등이 발생하면 어떻게 대처하겠습니까?</span></h3>
+    <div class="answer"><p>우선 섣불리<br>어느 한쪽 편을 들지 않고<br>양측의 의견을 충분히 경청하겠습니다.</p><p>그 다음 위원님들이<br>합리적인 판단을 하실 수 있도록</p><p>객관적인 자료를 제공하면서<br>중립적인 태도로 중재하겠습니다</p></div>
+  </article><article class="card">
+    <h3><b>Q6</b><span>행정복지센터 담당 주무관과 주민자치회 임원진의 의견이 다를 때 어떻게 조율하겠습니까?</span></h3>
+    <div class="answer"><p>양측의 의견을 충분히 들은 뒤에<br>규정에 맞는<br>범위인지 먼저 확인하겠습니다.</p><p>그러고 나서<br>중간 지점을 찾을 수 있도록<br>차분하게 조율하겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q7</b><span>컴퓨터 활용이 서툴거나 행정 절차를 낯설어하시는 어르신 위원님들과는 어떻게 소통하시겠습니까?</span></h3>
+    <div class="answer"><p>글씨를 크게 키우거나<br>핵심 내용을 요약한 안내문으로<br>제작해 드릴 수 있습니다.&nbsp;</p><p>모든 위원님이 소외감 없이<br>의사결정에 참여하실 수 있도록 돕겠습니다.</p></div>
+  </article><article class="card">
+    <h3><b>Q8</b><span>각종 회의 및 사업 추진 시 초과근무가 발생할 수 있음 여기에 대한 생각?</span></h3>
+    <div class="answer"><p>낮에는 위원님들이 생업에 종사 하실 수 있고,&nbsp;<br>주민자치회의 특성상<br>충분히 있을 수 있는 일이라고 생각합니다.</p><p>사전에 제 일정을 조율해<br>주민자치회 운영과 지원에 차질이 없도록&nbsp;<br>성실히 참여하겠습니다.&nbsp;</p></div>
 
-<section id="s4">
-  <h2>조직 적응 및 발전 가능성<span>7</span></h2>
-  <article class="card">
-    <h3><b>Q1</b><span>주민자치회 사무국 직원으로서 정치적 중립은 어떻게 지켜야 한다고 생각합니까?</span></h3>
-    <div class="answer">
-      <p>다양한 생각과 의견을 가진<br>주민들이 함께하는 곳이기 때문에</p>
-      <p>사무국 직원은<br>개인적인 정치적 성향을<br>업무에 반영해서는 안 된다고 생각합니다.</p>
-      <p>한쪽에 치우치지 않고<br>누구에게나 동일한 기준으로<br>업무를 처리해야 한다고 생각합니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q2</b><span>입사하게 된다면 가장 먼저 무엇을 하시겠습니까?</span></h3>
-    <div class="answer">
-      <p>운영 방식과 기존 사업,<br>주요 일정 등을 파악하겠습니다.</p>
-      <p>회의 진행 방식이나<br>행정기관과의 업무 협조 방식,<br>문서나 회계 처리 방법 등<br>실무에 필요한 사항들을 먼저 익히겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q3</b><span>마지막으로 하고 싶은 말이 있습니까?</span></h3>
-    <div class="answer">
-      <p>책임감을 가지고 하나씩 익혀 나가겠습니다.<br>주민분들과 위원님들,<br>행정기관 사이에서<br>원활하게 소통하고<br>맡은 역할을 성실하게 수행하는<br>직원이 되고싶습니다. 감사합니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q4</b><span>각종 회의 및 사업 추진 시 초과근무가 발생할 수 있음 여기에 대한 생각?</span></h3>
-    <div class="answer">
-      <p>낮에는 생업에 종사하실 수 있기 때문에<br>주민자치회의 특성상<br>필요한 과정이라고 생각합니다.</p>
-      <p>사전에 회의나 행사 일정이 공유된다면<br>개인 일정을 조율해<br>참여하는 데 전혀 문제가 없습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q5</b><span>주민자치사무국 직원의 가장 중요한 역할은 무엇이라고 생각합니까?</span></h3>
-    <div class="answer">
-      <p>주민들의 의견이<br>지역에 꼭 필요한<br>사업 추진으로 이어질 수 있도록</p>
-      <p>위원님들을 잘 보좌하고<br>필요한 사무업무를<br>꼼꼼히 처리하는 것이<br>중요하다고 생각합니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q6</b><span>마을 행사나 주민총회 준비로 주말 근무나 야간 회의가 발생할 수 있는데 가능합니까?</span></h3>
-    <div class="answer">
-      <p>주민자치회의 특성상<br>직장인 위원님들을 위한 저녁 회의나<br>주말 마을 행사가 필수적이라는 점을 잘 알고 있습니다.</p>
-      <p>사전에 제 일정을 조율하여<br>행사 운영과 회의 지원에 차질이 없도록<br>성실히 참여하겠습니다.</p>
-    </div>
-  </article>
-  <article class="card">
-    <h3><b>Q7</b><span>마지막으로 하고 싶은 말이나 본인의 강점을 한 가지 어필해 주세요.</span></h3>
-    <div class="answer">
-      <p>저는 '기록하는 꼼꼼함'과<br>'먼저 다가가는 친화력'을 모두 갖추고 있습니다.</p>
-      <p>사무국의 행정과 회계는<br>빈틈없이 관리하고,</p>
-      <p>주민과 위원님들께는<br>언제든 편하게 의논할 수 있는<br>직원이 되어</p>
-      <p>우리 동네 주민자치회가<br>더욱 활성화되는 데 기여하고 싶습니다.<br>감사합니다.</p>
-    </div>
-  </article>
-</section>
+  </article><article class="card">
+    <h3><b>Q9</b><span>마지막으로 하고 싶은 말이나 본인의 강점을 한 가지 어필해 주세요.</span></h3>
+    <div class="answer"><p>저는 '기록하는 꼼꼼함'과<br>'먼저 다가가는 친화력'을 모두 갖추고 있습니다.</p><p>사무국의 행정과 회계는<br>빈틈없이 관리하고,</p><p>언제든 편하게 의논할 수 있는<br>직원이 되어</p><p>주민자치회가<br>더욱 활성화되는 데 기여하고 싶습니다.<br>감사합니다.</p></div>
+
+  
+</article></section>
+<div class="empty" id="empty">검색 결과가 없습니다.</div>
 </main>
 <footer><a href="#top">맨 위로 ↑</a></footer>
-</body>
-</html>
+<div class="modal" id="addDlg" hidden=""><div class="modal-box" role="dialog" aria-modal="true" aria-label="질문·답변 추가">
+  <div class="modal-title">질문·답변 추가</div>
+  <label>분류<select id="addSec"><option value="s0">주민자치회 관심</option><option value="s1">마을공동체 활성화</option><option value="s2">업무 이해도</option><option value="s4">직종변경</option><option value="s3">소통/태도</option></select></label>
+  <label>질문<input id="addQ" type="text" placeholder="질문을 입력하세요" autocomplete="off"></label>
+  <label>답변<textarea id="addA" rows="8" placeholder="답변을 입력하세요 (줄바꿈, 빈 줄로 문단 구분)"></textarea></label>
+  <div class="modal-btns"><button type="button" id="addCancel">취소</button><button type="button" id="addOk" class="primary">추가</button></div>
+</div></div>
+<button class="fab dl" id="dl" type="button" aria-label="수정 내용 저장(내려받기)" title="저장(내려받기)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 21h14"></path></svg></button>
+<button class="fab add" id="add" type="button" aria-label="질문·답변 추가" title="질문·답변 추가">+</button>
+<button class="totop" id="totop" aria-label="맨 위로" type="button">TOP</button>
+<script>
+(function(){
+  var input=document.getElementById('q'),info=document.getElementById('info'),empty=document.getElementById('empty');
+  var CAT=['s0','s1','s2','s4','s3'];
+  function norm(c){return c.textContent.replace(/\s+/g,'').toLowerCase();}
+  function run(){
+    var cards=Array.prototype.slice.call(document.querySelectorAll('main .card'));
+    var secs=Array.prototype.slice.call(document.querySelectorAll('main section'));
+    var q=input.value.replace(/\s+/g,'').toLowerCase(),n=0;
+    cards.forEach(function(c){var ok=!q||norm(c).indexOf(q)>-1;c.hidden=!ok;if(ok)n++;});
+    secs.forEach(function(s){s.hidden=!s.querySelector('.card:not([hidden])');});
+    info.textContent=q?n+'개 결과':'';
+    empty.style.display=(q&&!n)?'block':'none';
+  }
+  input.addEventListener('input',run);
+  input.addEventListener('keydown',function(e){if(e.key==='Escape'){input.value='';run();}});
+  document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* 저장소 */
+  function load(key,def){try{var v=localStorage.getItem(key);return v?JSON.parse(v):def;}catch(e){return def;}}
+  function store(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true;}catch(e){return false;}}
+  var storageOK=(function(){try{localStorage.setItem('__t','1');var r=localStorage.getItem('__t')==='1';localStorage.removeItem('__t');return r;}catch(e){return false;}})();
+  var toastEl=null,toastTimer=null;
+  function toast(msg,bad){
+    if(!toastEl){
+      toastEl=document.createElement('div');
+      toastEl.setAttribute('role','status');
+      toastEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;max-width:90vw;padding:10px 16px;border-radius:999px;font-size:.9rem;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent=msg;toastEl.style.background=bad?'#dc2626':'#111827';toastEl.style.display='block';
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.style.display='none';},bad?5000:2200);
+  }
+  /* 내려받은 파일이 브라우저에 남은 예전 기록보다 새것이면, 파일 내용을 기준으로 맞춤 */
+  (function(){
+    var m=document.querySelector('meta[name="saved-at"]');if(!m||!storageOK){return;}
+    var fileStamp=Number(m.getAttribute('content'))||0,mine=Number(localStorage.getItem('jumin-stamp'))||0;
+    if(fileStamp>mine){
+      var rm=[],i,k;
+      for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('jumin-')===0&&k!=='jumin-stamp'){rm.push(k);}}
+      rm.forEach(function(k){localStorage.removeItem(k);});
+      localStorage.setItem('jumin-stamp',String(fileStamp));
+    }
+  })();
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function paras(text){
+    var out=[],cur=[];
+    text.split('\n').forEach(function(l){
+      var t=l.trim();
+      if(t){cur.push(esc(t));}
+      else if(cur.length){out.push('<p>'+cur.join('<br>')+'</p>');cur=[];}
+    });
+    if(cur.length){out.push('<p>'+cur.join('<br>')+'</p>');}
+    return out.length?out.join(''):'<p><br></p>';
+  }
+
+  /* 번호·개수 갱신 */
+  function renumber(){
+    var total=0;
+    CAT.forEach(function(id){
+      var sec=document.getElementById(id);if(!sec){return;}
+      var list=sec.querySelectorAll('.card');
+      Array.prototype.forEach.call(list,function(c,i){var b=c.querySelector('h3 b');if(b){b.textContent='Q'+(i+1);}});
+      var sp=sec.querySelector('h2 span');if(sp){sp.textContent=list.length;}
+      var a=document.querySelector('nav a[href="#'+id+'"]');
+      if(a){a.textContent=a.textContent.split('(')[0]+'('+list.length+')';}
+      total+=list.length;
+    });
+    var t=document.getElementById('total');if(t){t.textContent=total;}
+  }
+
+  /* 추가한 질문 복원 / 삭제 반영 */
+  function buildCard(rec){
+    var art=document.createElement('article');
+    art.className='card';art.setAttribute('data-added',rec.id);
+    art.innerHTML='<h3><b>Q</b><span>'+esc(rec.q)+'</span></h3><div class="answer">'+paras(rec.a)+'</div>';
+    return art;
+  }
+  var dels=load('jumin-del',[]);
+  dels.forEach(function(id){var el=document.querySelector('[data-added="'+id+'"]');if(el){el.parentNode.removeChild(el);}});
+  load('jumin-added',[]).forEach(function(rec){
+    if(dels.indexOf(rec.id)>-1||document.querySelector('[data-added="'+rec.id+'"]')){return;}
+    var sec=document.getElementById(rec.sec);if(sec){sec.appendChild(buildCard(rec));}
+  });
+
+  /* 질문 순서 변경 */
+  function labelOf(c){var sp=c.querySelector('h3 span');return sp?sp.textContent:'';}
+  function currentOrder(){
+    var o={};
+    CAT.forEach(function(id){
+      var sec=document.getElementById(id);
+      o[id]=Array.prototype.map.call(sec.querySelectorAll('.card'),labelOf);
+    });
+    return o;
+  }
+  function saveOrder(){
+    var o=currentOrder();
+    return store('jumin-order',o)&&JSON.stringify(load('jumin-order',null))===JSON.stringify(o);
+  }
+  function touchOrder(){if(load('jumin-order',null)){saveOrder();}}
+  function applyOrder(){
+    var o=load('jumin-order',null);if(!o){return;}
+    var map={},used=[];
+    Array.prototype.forEach.call(document.querySelectorAll('main .card'),function(c){var l=labelOf(c);if(l){map[l]=c;}});
+    CAT.forEach(function(id){
+      var sec=document.getElementById(id);
+      (o[id]||[]).forEach(function(l){
+        var c=map[l];
+        if(c&&used.indexOf(c)<0){sec.appendChild(c);used.push(c);}
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('main .card'),function(c){
+      if(used.indexOf(c)<0&&c.querySelector('h3')){c.parentNode.appendChild(c);}
+    });
+  }
+  applyOrder();
+  var UP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';
+  var DOWN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  function moveCard(card,dir){
+    var sec=card.parentNode,idx=CAT.indexOf(sec.id),nb;
+    if(dir<0){
+      nb=card.previousElementSibling;
+      if(nb&&nb.classList.contains('card')){sec.insertBefore(card,nb);}
+      else if(idx>0){document.getElementById(CAT[idx-1]).appendChild(card);}
+      else{return;}
+    }else{
+      nb=card.nextElementSibling;
+      if(nb&&nb.classList.contains('card')){sec.insertBefore(card,nb.nextSibling);}
+      else if(idx>-1&&idx<CAT.length-1){
+        var ns=document.getElementById(CAT[idx+1]),first=ns.querySelector('.card');
+        if(first){ns.insertBefore(card,first);}else{ns.appendChild(card);}
+      }else{return;}
+    }
+    renumber();saveOrder();
+    card.scrollIntoView({block:'center'});
+  }
+  function addMove(card){
+    var h=card.querySelector('h3');if(!h||h.querySelector('.mv')){return;}
+    var box=document.createElement('div');box.className='mv';
+    var up=document.createElement('button');up.type='button';up.innerHTML=UP;up.setAttribute('aria-label','위로 이동');
+    var dn=document.createElement('button');dn.type='button';dn.innerHTML=DOWN;dn.setAttribute('aria-label','아래로 이동');
+    up.addEventListener('click',function(){moveCard(card,-1);});
+    dn.addEventListener('click',function(){moveCard(card,1);});
+    box.appendChild(up);box.appendChild(dn);h.appendChild(box);
+  }
+  var rbtn=document.getElementById('reorder');
+  rbtn.addEventListener('click',function(){
+    var on=!document.body.classList.contains('reorder-mode');
+    document.body.classList.toggle('reorder-mode',on);
+    rbtn.classList.toggle('on',on);
+    rbtn.textContent=on?'완료':'순서 변경';
+    if(on){input.value='';run();window.scrollTo({top:0});}
+    else{
+      if(saveOrder()){toast('순서가 저장되었어요');}
+      else if(window.confirm('이 브라우저에서는 자동 저장이 막혀 있어요.\n지금 파일로 내려받아 저장할까요?')){document.getElementById('dl').click();}
+      else{toast('저장되지 않았어요. 우측 하단 내려받기로 저장하세요',true);}
+    }
+  });
+
+  /* 답변 직접 수정 */
+  try{document.execCommand('defaultParagraphSeparator',false,'p');}catch(e){}
+  var PENCIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
+  /* 편집 후 남는 서식(span·style·div·빈 문단)을 정리해 행간을 항상 동일하게 유지 */
+  function unwrapEl(n){var par=n.parentNode;while(n.firstChild){par.insertBefore(n.firstChild,n);}par.removeChild(n);}
+  function wrapRuns(box){
+    var run=[];
+    function flush(){
+      if(!run.length){return;}
+      var hasContent=run.some(function(x){return x.nodeName==='BR'||x.nodeValue.trim();});
+      if(!hasContent){run.forEach(function(x){box.removeChild(x);});}
+      else{var p=document.createElement('p');box.insertBefore(p,run[0]);run.forEach(function(x){p.appendChild(x);});}
+      run=[];
+    }
+    Array.prototype.slice.call(box.childNodes).forEach(function(k){
+      if(k.nodeType===3||k.nodeName==='BR'){run.push(k);}else{flush();}
+    });
+    flush();
+  }
+  function clean(root){
+    var bad,g=0;
+    while((bad=root.querySelector('*:not(p):not(br):not(div):not(ul):not(ol):not(li):not(h4)'))&&g++<1000){unwrapEl(bad);}
+    g=0;
+    while((bad=root.querySelector('div:not(.ex)'))&&g++<1000){
+      if(bad.querySelector('p,div')){unwrapEl(bad);}
+      else{var np=document.createElement('p');while(bad.firstChild){np.appendChild(bad.firstChild);}bad.parentNode.replaceChild(np,bad);}
+    }
+    g=0;
+    while((bad=root.querySelector('p p'))&&g++<1000){unwrapEl(bad);}
+    Array.prototype.forEach.call(root.querySelectorAll('*'),function(el){
+      var keep=el.tagName==='DIV'&&el.classList.contains('ex');
+      Array.prototype.slice.call(el.attributes).forEach(function(a){if(!(keep&&a.name==='class')){el.removeAttribute(a.name);}});
+    });
+    wrapRuns(root);
+    Array.prototype.forEach.call(root.querySelectorAll('.ex'),wrapRuns);
+    Array.prototype.forEach.call(root.querySelectorAll('p'),function(p){
+      while(p.childNodes.length>1&&p.lastChild.nodeName==='BR'){p.removeChild(p.lastChild);}
+    });
+    var ps=Array.prototype.slice.call(root.querySelectorAll('p'));
+    var empty=function(p){return !p.textContent.replace(/[\s\u200b\u00a0]/g,'');};
+    if(ps.some(function(p){return !empty(p);})){ps.forEach(function(p){if(empty(p)&&p.parentNode){p.parentNode.removeChild(p);}});}
+    if(!root.children.length){root.innerHTML='<p><br></p>';}
+  }
+  function wrap(ans){
+    var card=ans.closest('.card'),h=card.querySelector('h3'),sec=card.closest('section');
+    var label=h&&h.querySelector('span')?h.querySelector('span').textContent:sec.id;
+    var key='jumin-edit:'+label;
+    var body=document.createElement('div');
+    body.className='body';
+    while(ans.firstChild){body.appendChild(ans.firstChild);}
+    ans.appendChild(body);
+    clean(body);
+    var original=body.innerHTML;
+    try{var saved=localStorage.getItem(key);if(saved!==null){body.innerHTML=saved;clean(body);}}catch(e){}
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='edit';btn.setAttribute('aria-label','답변 수정');btn.innerHTML=PENCIL;
+    var reset=document.createElement('button');
+    reset.type='button';reset.className='reset';reset.setAttribute('data-label','원래대로');reset.setAttribute('aria-label','원래 답변으로 되돌리기');
+    ans.appendChild(reset);ans.appendChild(btn);
+    if(card.hasAttribute('data-added')){
+      var del=document.createElement('button');
+      del.type='button';del.className='del';del.setAttribute('aria-label','질문 삭제');del.innerHTML=TRASH;
+      ans.appendChild(del);
+      del.addEventListener('click',function(){
+        if(!window.confirm('이 질문을 삭제할까요?')){return;}
+        var id=card.getAttribute('data-added');
+        store('jumin-added',load('jumin-added',[]).filter(function(r){return r.id!==id;}));
+        var d=load('jumin-del',[]);d.push(id);store('jumin-del',d);
+        try{localStorage.removeItem(key);}catch(e){}
+        card.parentNode.removeChild(card);
+        renumber();touchOrder();run();
+      });
+    }
+    function save(){try{localStorage.setItem(key,body.innerHTML);}catch(e){}}
+    function stop(){
+      body.removeAttribute('contenteditable');
+      ans.classList.remove('editing');
+      btn.innerHTML=PENCIL;btn.setAttribute('aria-label','답변 수정');
+    }
+    btn.addEventListener('click',function(){
+      if(body.isContentEditable){clean(body);save();stop();return;}
+      body.setAttribute('contenteditable','true');
+      ans.classList.add('editing');
+      btn.innerHTML=CHECK;btn.setAttribute('aria-label','수정 완료');
+      body.focus();
+      var r=document.createRange();r.selectNodeContents(body);r.collapse(false);
+      var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+    });
+    reset.addEventListener('click',function(){
+      body.innerHTML=original;
+      try{localStorage.removeItem(key);}catch(e){}
+      stop();
+    });
+    body.addEventListener('input',save);
+    body.addEventListener('paste',function(e){
+      e.preventDefault();
+      var t=(e.clipboardData||window.clipboardData).getData('text');
+      t.replace(/\r\n?/g,'\n').split(/\n\s*\n/).forEach(function(blk,i){
+        if(i){document.execCommand('insertParagraph');}
+        blk.split('\n').forEach(function(line,j){
+          if(j){document.execCommand('insertLineBreak');}
+          if(line){document.execCommand('insertText',false,line);}
+        });
+      });
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('main .answer'),wrap);
+  Array.prototype.forEach.call(document.querySelectorAll('main .card'),addMove);
+  renumber();
+
+  /* 질문·답변 추가 */
+  var dlg=document.getElementById('addDlg'),selSec=document.getElementById('addSec'),inQ=document.getElementById('addQ'),inA=document.getElementById('addA');
+  function openDlg(){dlg.hidden=false;inQ.focus();}
+  function closeDlg(){dlg.hidden=true;}
+  document.getElementById('add').addEventListener('click',openDlg);
+  document.getElementById('addCancel').addEventListener('click',closeDlg);
+  dlg.addEventListener('click',function(e){if(e.target===dlg){closeDlg();}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dlg.hidden){closeDlg();}});
+  document.getElementById('addOk').addEventListener('click',function(){
+    var q=inQ.value.trim();
+    if(!q){inQ.focus();return;}
+    var rec={id:'a'+Date.now(),sec:selSec.value,q:q,a:inA.value};
+    var list=load('jumin-added',[]);list.push(rec);store('jumin-added',list);
+    var card=buildCard(rec);
+    document.getElementById(rec.sec).appendChild(card);
+    wrap(card.querySelector('.answer'));
+    addMove(card);
+    renumber();touchOrder();
+    inQ.value='';inA.value='';
+    closeDlg();
+    input.value='';run();
+    card.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  /* 저장(내려받기): 수정·추가 내용을 반영한 HTML 파일 */
+  function exportHtml(){
+    var clone=document.documentElement.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.answer'),function(a){
+      var b=null,i;
+      for(i=0;i<a.children.length;i++){if(a.children[i].className==='body'){b=a.children[i];}}
+      if(b){clean(b);while(b.firstChild){a.insertBefore(b.firstChild,b);}a.removeChild(b);}
+      a.classList.remove('editing');
+    });
+    Array.prototype.forEach.call(clone.querySelectorAll('.edit,.reset,.del,.mv'),function(e){e.parentNode.removeChild(e);});
+    Array.prototype.forEach.call(clone.querySelectorAll('.card[hidden],section[hidden]'),function(e){e.removeAttribute('hidden');});
+    clone.querySelector('#info').textContent='';
+    clone.querySelector('#empty').removeAttribute('style');
+    clone.querySelector('#addDlg').setAttribute('hidden','');
+    clone.querySelector('body').classList.remove('reorder-mode');
+    var stamp=String(Date.now()),old=clone.querySelector('meta[name="saved-at"]');
+    if(old){old.parentNode.removeChild(old);}
+    var mt=document.createElement('meta');mt.setAttribute('name','saved-at');mt.setAttribute('content',stamp);
+    clone.querySelector('head').appendChild(mt);
+    try{localStorage.setItem('jumin-stamp',stamp);}catch(e){}
+    var rb=clone.querySelector('#reorder');rb.textContent='순서 변경';rb.classList.remove('on');
+    return '<!DOCTYPE html>\n'+clone.outerHTML;
+  }
+  document.getElementById('dl').addEventListener('click',function(){
+    var blob=new Blob([exportHtml()],{type:'text/html;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='index.html';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+})();
+</script>
+
+
+<div role="status" style="position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom,0px)); z-index: 40; max-width: 90vw; padding: 10px 16px; border-radius: 999px; font-size: 0.9rem; color: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 10px; display: none; background: rgb(17, 24, 39);">순서가 저장되었어요</div><div role="status" style="position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom,0px)); z-index: 40; max-width: 90vw; padding: 10px 16px; border-radius: 999px; font-size: 0.9rem; color: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.25) 0px 2px 10px; display: none; background: rgb(17, 24, 39);">순서가 저장되었어요</div></body></html>
